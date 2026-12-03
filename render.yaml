@@ -1,0 +1,24 @@
+# Blueprint de Render para la API del SGB
+# Evidencia GA8-220501096-AA1-EV02
+services:
+  - type: web
+    name: sgb-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DB_SSL
+        value: "true"
+      - key: MODO_DESARROLLO
+        value: "false"
+      - key: JWT_EXPIRA
+        value: "8h"
+      - key: MINUTOS_CONFIRMACION_CITA
+        value: "60"
+      # Estas se escriben a mano en el panel de Render (datos privados):
+      # DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET, URL_FRONTEND

@@ -7,10 +7,12 @@
  * - decimalNumbers: los DECIMAL (precios, montos) llegan como numeros.
  */
 import mysql from 'mysql2/promise';
-import { BASE_DATOS } from './entorno.js';
+import { BASE_DATOS, BASE_DATOS_SSL } from './entorno.js';
 
 const pool = mysql.createPool({
   ...BASE_DATOS,
+  // Las bases de datos administradas en la nube solo aceptan conexiones cifradas.
+  ...(BASE_DATOS_SSL ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } } : {}),
   waitForConnections: true,
   connectionLimit: 10,
   charset: 'utf8mb4',

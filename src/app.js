@@ -8,9 +8,11 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import cors from 'cors';
 import swaggerUi from 'swagger-ui-express';
 import YAML from 'yaml';
 import rutasApi from './routes/index.js';
+import { ORIGENES_PERMITIDOS } from './config/entorno.js';
 import { rutaNoEncontrada, manejarErrores } from './middlewares/errores.js';
 
 const app = express();
@@ -25,6 +27,20 @@ app.use((req, res, next) => {
   res.setHeader('Referrer-Policy', 'same-origin');
   next();
 });
+
+// CORS: el front-end en React se publica en otro dominio (Netlify) y el
+// navegador exige que la API autorice ese origen de forma explicita.
+app.use(cors({
+  origin(origen, responder) {
+    // Sin cabecera Origin (Postman, curl, el mismo servidor) se permite.
+    if (!origen || ORIGENES_PERMITIDOS.includes(origen)) return responder(null, true);
+    return responder(new Error(`Origen no autorizado por CORS: ${origen}`));
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: false,
+  maxAge: 86400,
+}));
 
 // Cuerpos JSON de hasta 100 KB
 app.use(express.json({ limit: '100kb' }));
