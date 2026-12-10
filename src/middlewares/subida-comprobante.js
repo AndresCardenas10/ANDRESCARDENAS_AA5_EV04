@@ -6,7 +6,6 @@
  */
 import multer from 'multer';
 import crypto from 'node:crypto';
-import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { ErrorApi } from '../utils/error-api.js';
