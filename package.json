@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "test:seguridad": "node pruebas/prueba-seguridad.mjs",
     "test": "npx newman run pruebas/SGB_API_EV04.postman_collection.json -e pruebas/SGB_Local.postman_environment.json --working-dir ."
   },
   "engines": {

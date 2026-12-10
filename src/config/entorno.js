@@ -31,8 +31,9 @@ export const JWT_SECRETO = process.env.JWT_SECRET || '';
 export const JWT_EXPIRA = process.env.JWT_EXPIRA || '8h';
 
 // En modo desarrollo el codigo de recuperacion de contrasena se devuelve en la
-// respuesta (no hay servidor de correo). En produccion debe ser false.
-export const MODO_DESARROLLO = (process.env.MODO_DESARROLLO || 'true').toLowerCase() === 'true';
+// respuesta (no hay servidor de correo). Por seguridad el valor por defecto es
+// false: solo se activa si .env lo declara de forma explicita (ver .env.example).
+export const MODO_DESARROLLO = (process.env.MODO_DESARROLLO || 'false').toLowerCase() === 'true';
 
 // Minutos que tiene una cita "pendiente" para ser confirmada antes de cancelarse sola (RF06)
 export const MINUTOS_CONFIRMACION_CITA = Number(process.env.MINUTOS_CONFIRMACION_CITA) || 60;
